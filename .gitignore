@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (skills should not bundle deps)
+node_modules/
+
+# Local secrets / caches
+.env
+.env.*
+*.local
+.cache/
+__pycache__/
+*.log

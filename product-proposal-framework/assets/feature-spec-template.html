@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Product Proposal Framework — Tier 2 功能规格子页 模板 (starter scaffold)
+  ----------------------------------------------------------------------------
+  由 config.companion_spec 控制是否生成；从方案主页面以相对链接新窗口打开。
+  结构：基础信息 / 概述 / 交付范围边界 / 端划分 / 功能模块树 / 功能清单 /
+        页面规划 / 业务流程图 / 页面层级图。
+  令牌与 Tier 1 保持一致，读取同一 assets/fonts.css / mermaid.min.js。
+  ============================================================================
+-->
+<html lang="{{LANG|zh-CN}}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{META_TITLE}} · 功能规格</title>
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/github-markdown-light.css" />
+<style>
+:root{--el-color-primary:#2433FF;--el-text-color-primary:#1D2129;--el-border-color:#E5E6EB;
+  --font-sans:"Inter Tight","PingFang SC",sans-serif}
+body{margin:0;font-family:var(--font-sans);background:#fff;color:var(--el-text-color-primary)}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 24px;
+  border-bottom:1px solid var(--el-border-color);background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.topbar .brand{font-weight:700;color:var(--el-color-primary)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:13px;color:var(--el-color-primary);border:1px solid var(--el-color-primary);
+  padding:6px 12px;border-radius:8px}
+.markdown-body{max-width:960px;margin:24px auto;padding:0 24px}
+.doc-toc{background:#F7F8FA;border:1px solid var(--el-border-color);border-radius:10px;padding:14px 20px;margin-bottom:24px}
+.doc-toc a{color:var(--el-color-primary);margin-right:14px;font-size:14px}
+.mermaid{background:#fff;border:1px solid var(--el-border-color);border-radius:10px;padding:16px;margin:12px 0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--el-border-color);padding:9px 12px;text-align:left}
+th{background:#F7F8FA}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">{{META_VENDOR}}</span>
+  <strong>{{META_TITLE}} · 功能规格</strong>
+  <span class="spacer"></span>
+  <a href="index.html" target="_blank" rel="noopener">← 返回方案</a>
+</div>
+
+<article class="markdown-body">
+  <h1>{{META_TITLE}}</h1>
+
+  <nav class="doc-toc">
+    <a href="#base">基础信息</a><a href="#overview">概述</a><a href="#scope">交付范围</a>
+    <a href="#ends">端划分</a><a href="#tree">功能模块树</a><a href="#features">功能清单</a>
+    <a href="#pages">页面规划</a><a href="#flow">业务流程图</a><a href="#hierarchy">页面层级图</a>
+  </nav>
+
+  <h2 id="base">基础信息</h2>
+  <table><tbody>
+    <tr><th>方案名称</th><td>{{META_TITLE}}</td></tr>
+    <tr><th>版本</th><td>{{META_VERSION}}</td></tr>
+    <tr><th>日期</th><td>{{META_DATE}}</td></tr>
+    <tr><th>提供方</th><td>{{META_VENDOR}}</td></tr>
+  </tbody></table>
+
+  <h2 id="overview">概述</h2>
+  <p>{{方案概述段落}}</p>
+
+  <h2 id="scope">交付范围边界</h2>
+  <p><strong>包含：</strong>{{范围内}}</p>
+  <p><strong>不包含：</strong>{{范围外}}</p>
+
+  <h2 id="ends">端划分</h2>
+  <table><thead><tr><th>端</th><th>用户</th><th>说明</th></tr></thead>
+    <tbody><tr><td>{{端}}</td><td>{{用户}}</td><td>{{说明}}</td></tr></tbody></table>
+
+  <h2 id="tree">功能模块树</h2>
+  <details open><summary>{{端A}}</summary>
+    <details open><summary>{{模块1}}</summary>
+      <ul><li>{{功能项}}</li></ul>
+    </details>
+  </details>
+
+  <h2 id="features">功能清单</h2>
+  <table><thead><tr><th>端/模块</th><th>功能</th><th>优先级</th><th>说明</th></tr></thead>
+    <tbody><tr><td>{{端}}</td><td>{{功能}}</td><td>P0</td><td>{{说明}}</td></tr></tbody></table>
+
+  <h2 id="pages">页面规划</h2>
+  <table><thead><tr><th>页面</th><th>所属端</th><th>核心内容</th></tr></thead>
+    <tbody><tr><td>{{页面}}</td><td>{{端}}</td><td>{{内容}}</td></tr></tbody></table>
+
+  <h2 id="flow">业务流程图</h2>
+  <pre class="mermaid">flowchart TD
+  A[触发] --> B[处理] --> C[结果]</pre>
+
+  <h2 id="hierarchy">页面层级图</h2>
+  <pre class="mermaid">graph TD
+  Root[首页] --> P1[列表] --> P2[详情]</pre>
+</article>
+
+<script src="assets/mermaid.min.js"></script>
+<script>
+if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:'neutral',
+  themeVariables:{primaryColor:'#E8EDFF',primaryTextColor:'#1D2129',primaryBorderColor:'#2433FF',
+  lineColor:'#86909C',fontFamily:'Inter Tight, PingFang SC, sans-serif'},flowchart:{useMaxWidth:true,htmlLabels:true}});}
+</script>
+</body>
+</html>

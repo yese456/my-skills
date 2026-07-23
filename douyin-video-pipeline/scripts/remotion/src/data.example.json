@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "brand": "掌工厂",
+    "tagline": "数字化管理 · MES · 生产效率提升",
+    "topic": "话题1 · 工厂经验数字化",
+    "author": "朵拉AI梦",
+    "videoId": "7658675123729354003",
+    "link": "https://www.iesdouyin.com/share/video/7658675123729354003/",
+    "totalDuration": 52.3,
+    "silent": false,
+    "segments": [
+      { "tag": "钩子", "text": "你们厂怕的从来不是没订单，是干了十年的**老师傅一走，工艺全带走**。", "start": 0.0, "end": 3.2, "assets": ["assets/n01_s1_1.jpg"] },
+      { "tag": "痛点", "text": "设备参数全在老师傅脑子里，换人就抓瞎；质检标准随人变。", "start": 3.2, "end": 9.1, "assets": ["assets/n01_s2_1.jpg", "assets/n01_s2_2.jpg"] },
+      { "tag": "卖点", "text": "**掌工厂**让经验长在系统里。每道工序工人**扫码就调出来**；工艺沉淀成**数字资产**。", "start": 9.1, "end": 24.5, "assets": ["assets/n01_s3_1.jpg"] },
+      { "tag": "行动", "text": "点关注，评论**留存**两字，发你一套工艺数字化模板。", "start": 24.5, "end": 52.3, "assets": ["assets/n01_s4_1.jpg"] }
+    ],
+    "sections": []
+  },
+  {
+    "n": 2,
+    "brand": "掌工厂",
+    "tagline": "数字化管理 · MES · 生产效率提升",
+    "topic": "话题3 · 报表自动化",
+    "author": "脑三聊AI",
+    "videoId": "7658624589862100965",
+    "link": "https://www.iesdouyin.com/share/video/7658624589862100965/",
+    "totalDuration": 60,
+    "silent": true,
+    "segments": [],
+    "sections": [
+      { "tag": "钩子", "text": "2026年了，还有人抱着函数书对工资表对到秃头？", "assets": [] },
+      { "tag": "痛点", "text": "产量表、考勤表、工资表三表对，半天没了。", "assets": [] },
+      { "tag": "卖点", "text": "**掌工厂**把报表交给系统，产量**自动汇总**、考勤自动算薪。", "assets": [] },
+      { "tag": "行动", "text": "点关注，评论**报表**两字，发你自动化模板。", "assets": [] }
+    ]
+  }
+]
