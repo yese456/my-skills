@@ -10,6 +10,11 @@ WorkBuddy 用户级技能（Skills）集合仓库。本仓库用于集中存放�
 | `douyin-copywriting-pipeline/` | 抖音文案流水线 | 按话题搜索抖音热视频 → 转写语音 → 总结原文 → 生成二创文案 |
 | `douyin-video-pipeline/` | 抖音视频流水线 | 抖音视频生成/剪辑相关流水线 |
 | `douyin-content-scraper/` | 抖音内容抓取 | 抖音内容抓取类技能 |
+| `ele/` | Element Plus HTML 原型 | 生成/更新单文件 HTML 原型页，高度还原 Element Plus 风格（Volafox、工厂、B2B、MES、评审页等）；用于 HTML 页面、静态原型、PRD 伴侣页、评审页、仪表盘、表格、表单、弹窗、详情页 |
+| `ele-ardot/` | Element Plus ardot 设计稿 | 在 ardot 画布上生成/修改 Element Plus 风格设计稿（页面、列表、表单、详情、仪表盘、弹窗、后台框架等）；静态 HTML 原型仍用 `ele` 技能，两者不混用 |
+| `image-generate/` | 图像生成（Seedream） | 基于 Seedream 模型生成图像；用户需要从文本提示词或参考图创建图像时调用 |
+| `seedance-video/` | 视频生成（Seedance） | 基于字节 Seedance 生成 AI 视频：支持文生视频、图生视频（首帧/首+尾帧/参考图）及任务查询管理；支持 Seedance 1.5 Pro（含音频）、1.0 Pro、1.0 Pro Fast、1.0 Lite |
+| `video-generate/` | 视频生成（Seedream） | 基于 Seedream 模型生成视频；用户需要从文本提示词、图像或参考素材创建视频时调用 |
 
 ## 安装方式
 
