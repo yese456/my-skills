@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ele · Element Plus 原型"
+  short_description: "生成 Volafox 工厂与 B2B 场景的 Element Plus 静态 HTML 原型"
+  default_prompt: "使用 $ele 生成一个可直接打开、带演示模式的 Element Plus 中文后台 HTML 原型。"
