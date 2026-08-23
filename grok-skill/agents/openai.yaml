@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grok Build Second Opinion"
+  short_description: "Consult the local Grok Build CLI safely"
+  default_prompt: "Use $grok-skill to get a constrained second opinion from my local Grok Build CLI."

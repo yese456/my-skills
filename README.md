@@ -15,6 +15,7 @@ WorkBuddy 用户级技能（Skills）集合仓库。本仓库用于集中存放�
 | `image-generate/` | 图像生成（Seedream） | 基于 Seedream 模型生成图像；用户需要从文本提示词或参考图创建图像时调用 |
 | `seedance-video/` | 视频生成（Seedance） | 基于字节 Seedance 生成 AI 视频：支持文生视频、图生视频（首帧/首+尾帧/参考图）及任务查询管理；支持 Seedance 1.5 Pro（含音频）、1.0 Pro、1.0 Pro Fast、1.0 Lite |
 | `video-generate/` | 视频生成（Seedream） | 基于 Seedream 模型生成视频；用户需要从文本提示词、图像或参考素材创建视频时调用 |
+| `grok-skill/` | Grok Build 第二意见 | 通过本机官方 Grok Build CLI 获取架构、代码审查、故障分析、研究和方案决策的独立第二意见；默认保持项目只读并按需启用 Web 搜索或子代理 |
 
 ## 安装方式
 
