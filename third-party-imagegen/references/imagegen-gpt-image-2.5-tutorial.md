@@ -14,14 +14,75 @@ POST /v1/images/generations
 
 ## 2. 配置环境变量
 
-在 Windows 用户环境变量中设置：
+你需要从第三方中继服务获取两个值：
 
-```text
-OPENAI_API_KEY=你的转发服务密钥
-OPENAI_BASE_URL=https://你的转发地址/v1
+- `OPENAI_API_KEY`：API 密钥；
+- `OPENAI_BASE_URL`：中继地址，通常以 `/v1` 结尾，例如 `https://your-relay.example.com/v1`。
+
+不要把真实密钥发送到聊天或提交到 Git。设置后重启 Codex App，使它继承新的环境变量。
+
+### Windows：推荐使用 PowerShell 持久设置
+
+打开 PowerShell，逐行执行：
+
+```powershell
+[Environment]::SetEnvironmentVariable("OPENAI_API_KEY", "你的API密钥", "User")
+[Environment]::SetEnvironmentVariable("OPENAI_BASE_URL", "https://你的中继地址/v1", "User")
 ```
 
-不要把真实密钥发送到聊天或提交到 Git。设置后重启 Codex App。
+这里的 `"User"` 不是让你填写用户名，而是 Windows 环境变量的作用范围，表示“当前用户”。执行后完全退出并重新打开 Codex App。
+
+也可以通过图形界面设置：开始菜单搜索“环境变量” → 打开“编辑账户的环境变量” → 点击“新建” → 分别添加 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` → 确定 → 重启 Codex App。
+
+只对当前 PowerShell 窗口临时设置时，使用：
+
+```powershell
+$env:OPENAI_API_KEY = "你的API密钥"
+$env:OPENAI_BASE_URL = "https://你的中继地址/v1"
+```
+
+检查是否配置成功（不会显示密钥内容）：
+
+```powershell
+if ($env:OPENAI_API_KEY) { "API key 已设置" } else { "API key 未设置" }
+if ($env:OPENAI_BASE_URL) { "Base URL 已设置" } else { "Base URL 未设置" }
+```
+
+### Linux：写入 shell 配置文件
+
+在终端执行下面命令，将值追加到 Bash 配置文件：
+
+```bash
+printf '\nexport OPENAI_API_KEY="你的API密钥"\n' >> ~/.bashrc
+printf 'export OPENAI_BASE_URL="https://你的中继地址/v1"\n' >> ~/.bashrc
+source ~/.bashrc
+```
+
+如果使用 Zsh，把 `~/.bashrc` 替换为 `~/.zshrc`。临时设置只需在当前终端执行：
+
+```bash
+export OPENAI_API_KEY="你的API密钥"
+export OPENAI_BASE_URL="https://你的中继地址/v1"
+```
+
+### macOS：写入 Zsh 配置文件
+
+macOS 默认使用 Zsh，在终端执行：
+
+```bash
+printf '\nexport OPENAI_API_KEY="你的API密钥"\n' >> ~/.zshrc
+printf 'export OPENAI_BASE_URL="https://你的中继地址/v1"\n' >> ~/.zshrc
+source ~/.zshrc
+```
+
+只对当前终端临时设置：
+
+```bash
+export OPENAI_API_KEY="你的API密钥"
+export OPENAI_BASE_URL="https://你的中继地址/v1"
+```
+
+设置后重新打开 Codex App；如果 App 已经运行，需要完全退出后再启动。
 
 ## 3. 在 Codex 中调用
 
