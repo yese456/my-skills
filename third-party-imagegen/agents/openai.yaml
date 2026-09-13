@@ -1,4 +1,4 @@
 interface:
   display_name: "Third-Party ImageGen"
-  short_description: "Generate images through OpenAI-compatible relays"
-  default_prompt: "Generate an image through the configured OpenAI-compatible relay using gpt-image-2 or gpt-image-2.5."
+  short_description: "Generate images through an OpenAI-compatible relay"
+  default_prompt: "Generate an image through the configured relay using gpt-image-2.5, grok-imagine-image-2.0, or grok-imagine-image-quality."

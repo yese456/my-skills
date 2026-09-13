@@ -14,6 +14,12 @@ DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 )
+SUPPORTED_EXACT_MODELS = {
+    "gpt-image-2",
+    "gpt-image-2.5",
+    "grok-imagine-image-2.0",
+    "grok-imagine-image-quality",
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -33,8 +39,12 @@ def parse_args() -> argparse.Namespace:
 
 
 def validate_model(model: str) -> None:
-    if model not in {"gpt-image-2", "gpt-image-2.5"} and not model.startswith("gpt-image-2.5-"):
-        raise SystemExit("--model must be gpt-image-2, gpt-image-2.5, or a gpt-image-2.5-* relay alias")
+    if model in SUPPORTED_EXACT_MODELS or model.startswith("gpt-image-2.5-"):
+        return
+    supported = ", ".join(sorted(SUPPORTED_EXACT_MODELS))
+    raise SystemExit(
+        f"--model must be one of: {supported}, or a gpt-image-2.5-* relay alias"
+    )
 
 
 def main() -> int:
@@ -54,8 +64,9 @@ def main() -> int:
     if args.quality is not None:
         payload["quality"] = args.quality
 
+    endpoint = f"{base_url}/images/generations"
     request = Request(
-        f"{base_url}/images/generations",
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
@@ -97,7 +108,7 @@ def main() -> int:
 
     print(f"Generated {output}")
     print(f"Model: {args.model}")
-    print(f"Endpoint: {base_url}/images/generations")
+    print(f"Endpoint: {endpoint}")
     return 0
 
 
