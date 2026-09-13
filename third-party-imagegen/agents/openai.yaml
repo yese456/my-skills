@@ -1,0 +1,4 @@
+interface:
+  display_name: "Third-Party ImageGen"
+  short_description: "Generate images through OpenAI-compatible relays"
+  default_prompt: "Generate an image through the configured OpenAI-compatible relay using gpt-image-2 or gpt-image-2.5."
